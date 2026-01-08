@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .registro-producto-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    .registro-producto-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .registro-producto-header h1 {
+        color: #2c3e50;
+        font-size: 2rem;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .registro-producto-header p {
+        color: #7f8c8d;
+        font-size: 1rem;
+    }
+
+    .form-producto-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        padding: 35px;
+    }
+
+    .form-producto-group {
+        margin-bottom: 22px;
+    }
+
+    .form-producto-group label {
+        display: block;
+        color: #555;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-producto-group input,
+    .form-producto-group textarea,
+    .form-producto-group select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: Arial, sans-serif;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .form-producto-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .form-producto-group input:focus,
+    .form-producto-group textarea:focus,
+    .form-producto-group select:focus {
+        outline: none;
+        border-color: #f39c12;
+        box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+    }
+
+    .form-producto-group input::placeholder,
+    .form-producto-group textarea::placeholder {
+        color: #aaa;
+    }
+
+    .form-grid-dos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .btn-guardar-producto {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(243, 156, 18, 0.3);
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .btn-guardar-producto:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-guardar-producto:active {
+        transform: translateY(0);
+    }
+
+    .icon-label {
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    @media (max-width: 600px) {
+        .form-grid-dos {
+            grid-template-columns: 1fr;
+        }
+
+        .form-producto-card {
+            padding: 25px;
+        }
+
+        .registro-producto-header h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<div class="registro-producto-container">
+    <div class="registro-producto-header">
+        <h1>🎨 Registrar Producto Artesanal</h1>
+        <p>Complete la información del nuevo producto</p>
+    </div>
+
+    <div class="form-producto-card">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-producto-group">
+                <label for="tipo">
+                    <span class="icon-label">🏷️</span>Tipo de Artesanía *
+                </label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Seleccione un tipo...</option>
+                    {% for tipo in tipos %}
+                    <option value="{{ tipo.id }}">{{ tipo.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-producto-group">
+                <label for="nombre">
+                    <span class="icon-label">📦</span>Nombre del Producto *
+                </label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Bolso tejido a mano">
+            </div>
+
+            <div class="form-producto-group">
+                <label for="diseno">
+                    <span class="icon-label">✏️</span>Diseño *
+                </label>
+                <textarea id="diseno" name="diseno" required placeholder="Describa el diseño del producto..."></textarea>
+            </div>
+
+            <div class="form-producto-group">
+                <label for="materiales">
+                    <span class="icon-label">🧵</span>Materiales *
+                </label>
+                <textarea id="materiales" name="materiales" required placeholder="Liste los materiales utilizados..."></textarea>
+            </div>
+
+            <div class="form-grid-dos">
+                <div class="form-producto-group">
+                    <label for="precio">
+                        <span class="icon-label">💵</span>Precio *
+                    </label>
+                    <input type="number" id="precio" step="0.01" name="precio" required placeholder="0.00">
+                </div>
+
+                <div class="form-producto-group">
+                    <label for="stock">
+                        <span class="icon-label">📊</span>Stock Disponible *
+                    </label>
+                    <input type="number" id="stock" name="stock" required placeholder="0">
+                </div>
+            </div>
+
+            <div class="form-producto-group">
+                <label for="artesana">
+                    <span class="icon-label">👩‍🎨</span>Artesana Responsable *
+                </label>
+                <select id="artesana" name="artesana" required>
+                    <option value="">Seleccione una artesana...</option>
+                    {% for artesana in artesanas %}
+                    <option value="{{ artesana.id }}">{{ artesana.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn-guardar-producto">✓ Guardar Producto</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

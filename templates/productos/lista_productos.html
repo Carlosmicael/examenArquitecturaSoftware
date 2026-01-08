@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .catalogo-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    .catalogo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .catalogo-header h1 {
+        color: #2c3e50;
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .btn-registrar {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-registrar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(243, 156, 18, 0.4);
+    }
+
+    .tabla-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .tabla-catalogo {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .tabla-catalogo thead {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+    }
+
+    .tabla-catalogo th {
+        padding: 16px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .tabla-catalogo tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: background-color 0.2s ease;
+    }
+
+    .tabla-catalogo tbody tr:hover {
+        background-color: #fff9f0;
+    }
+
+    .tabla-catalogo tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .tabla-catalogo td {
+        padding: 16px;
+        color: #555;
+    }
+
+    .producto-nombre {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .tipo-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        background-color: #e8f4f8;
+        color: #3498db;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .precio-col {
+        color: #27ae60;
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    .stock-col {
+        font-weight: 500;
+    }
+
+    .stock-bajo {
+        color: #e74c3c;
+    }
+
+    .stock-medio {
+        color: #f39c12;
+    }
+
+    .stock-alto {
+        color: #27ae60;
+    }
+
+    .artesana-col {
+        color: #8e44ad;
+        font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+        .catalogo-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn-registrar {
+            text-align: center;
+        }
+
+        .tabla-wrapper {
+            overflow-x: auto;
+        }
+
+        .tabla-catalogo {
+            min-width: 700px;
+        }
+    }
+</style>
+
+<div class="catalogo-container">
+    <div class="catalogo-header">
+        <h1>🎨 Catálogo de Productos</h1>
+        <a href="{% url 'registrar_producto' %}" class="btn-registrar">+ Registrar Producto</a>
+    </div>
+
+    <div class="tabla-wrapper">
+        <table class="tabla-catalogo">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Artesana</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td class="producto-nombre">{{ producto.nombre }}</td>
+                    <td>
+                        <span class="tipo-badge">{{ producto.tipo.nombre }}</span>
+                    </td>
+                    <td class="precio-col">${{ producto.precio }}</td>
+                    <td class="stock-col {% if producto.stock < 5 %}stock-bajo{% elif producto.stock < 15 %}stock-medio{% else %}stock-alto{% endif %}">
+                        {{ producto.stock }} unidades
+                    </td>
+                    <td class="artesana-col">{{ producto.artesana.nombre }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

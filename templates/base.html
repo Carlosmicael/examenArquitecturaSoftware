@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Artesanal Saraguro</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        background: #f5f7fa;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+        min-height: 100vh;
+        padding: 0;
+        position: relative;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    /* Header del Sidebar */
+    .sidebar-header {
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sidebar-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .logo-container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .logo-icon {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        display: block;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .sidebar-header h2 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.85rem;
+        margin-top: 5px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Menú de navegación */
+    .sidebar-nav {
+        padding: 20px 15px;
+    }
+
+    .nav-section {
+        margin-bottom: 10px;
+    }
+
+    .nav-section-title {
+        color: #95a5a6;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 10px 15px 5px;
+        font-weight: 600;
+    }
+
+    .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        color: #ecf0f1;
+        text-decoration: none;
+        padding: 14px 15px;
+        margin: 5px 0;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sidebar-nav a::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-nav a:hover::before {
+        transform: scaleY(1);
+    }
+
+    .sidebar-nav a:hover {
+        background: rgba(102, 126, 234, 0.15);
+        padding-left: 20px;
+        color: white;
+    }
+
+    .sidebar-nav a.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .nav-icon {
+        font-size: 1.3rem;
+        margin-right: 12px;
+        min-width: 25px;
+        text-align: center;
+    }
+
+    .nav-text {
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    /* Footer del Sidebar */
+    .sidebar-footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.2);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-info {
+        text-align: center;
+        color: #95a5a6;
+        font-size: 0.75rem;
+    }
+
+    .footer-info p {
+        margin: 5px 0;
+    }
+
+    .version {
+        color: #667eea;
+        font-weight: 600;
+    }
+
+    /* Content Area */
+    .content {
+        flex: 1;
+        padding: 30px;
+        background: #f5f7fa;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    /* Scrollbar personalizado para el sidebar */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: rgba(102, 126, 234, 0.5);
+        border-radius: 3px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+        background: rgba(102, 126, 234, 0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 70px;
+        }
+
+        .sidebar-header h2,
+        .sidebar-header p,
+        .nav-section-title,
+        .nav-text,
+        .sidebar-footer {
+            display: none;
+        }
+
+        .sidebar-header {
+            padding: 20px 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            margin-bottom: 0;
+        }
+
+        .sidebar-nav {
+            padding: 20px 8px;
+        }
+
+        .sidebar-nav a {
+            justify-content: center;
+            padding: 14px 10px;
+        }
+
+        .nav-icon {
+            margin-right: 0;
+            font-size: 1.5rem;
+        }
+
+        .sidebar:hover {
+            width: 280px;
+        }
+
+        .sidebar:hover .sidebar-header h2,
+        .sidebar:hover .sidebar-header p,
+        .sidebar:hover .nav-section-title,
+        .sidebar:hover .nav-text,
+        .sidebar:hover .sidebar-footer {
+            display: block;
+        }
+
+        .sidebar:hover .logo-icon {
+            margin-bottom: 10px;
+        }
+
+        .sidebar:hover .sidebar-nav a {
+            justify-content: flex-start;
+        }
+
+        .sidebar:hover .nav-icon {
+            margin-right: 12px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo-container">
+            <span class="logo-icon">🎨</span>
+            <h2>Saraguro</h2>
+            <p>Sistema Artesanal</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <div class="nav-section-title">Menú Principal</div>
+            <a href="{% url 'lista_productos' %}">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Productos</span>
+            </a>
+            <a href="{% url 'lista_pedidos' %}">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-text">Pedidos</span>
+            </a>
+            <a href="{% url 'menu_promociones' %}">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Promociones</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="footer-info">
+            <p>© 2026 Saraguro</p>
+            <p class="version">v1.0.0</p>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+</body>
+</html>

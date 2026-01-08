@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .pedidos-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    .pedidos-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .pedidos-header h1 {
+        color: #2c3e50;
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .btn-crear {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-crear:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .tabla-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .tabla-pedidos {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .tabla-pedidos thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .tabla-pedidos th {
+        padding: 16px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .tabla-pedidos tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: background-color 0.2s ease;
+    }
+
+    .tabla-pedidos tbody tr:hover {
+        background-color: #f8f9ff;
+    }
+
+    .tabla-pedidos tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .tabla-pedidos td {
+        padding: 16px;
+        color: #555;
+    }
+
+    .badge-estado {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .estado-pendiente {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .estado-completado {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .estado-cancelado {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .total-monto {
+        font-weight: 600;
+        color: #667eea;
+        font-size: 1.05rem;
+    }
+
+    @media (max-width: 768px) {
+        .pedidos-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn-crear {
+            text-align: center;
+        }
+
+        .tabla-wrapper {
+            overflow-x: auto;
+        }
+
+        .tabla-pedidos {
+            min-width: 600px;
+        }
+    }
+</style>
+
+<div class="pedidos-container">
+    <div class="pedidos-header">
+        <h1>📦 Gestión de Pedidos</h1>
+        <a href="{% url 'registrar_pedido' %}" class="btn-crear">+ Crear Nuevo Pedido</a>
+    </div>
+
+    <div class="tabla-wrapper">
+        <table class="tabla-pedidos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                <tr>
+                    <td><strong>#{{ pedido.id }}</strong></td>
+                    <td>{{ pedido.cliente.nombre }}</td>
+                    <td>
+                        <span class="badge-estado estado-{{ pedido.estado|lower }}">
+                            {{ pedido.estado }}
+                        </span>
+                    </td>
+                    <td class="total-monto">${{ pedido.total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

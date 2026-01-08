@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Producto Destacado</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        max-width: 520px;
+        width: 100%;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .header h1 {
+        color: #2c3e50;
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .header p {
+        color: #7f8c8d;
+        font-size: 0.95rem;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #555;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background-color: white;
+        cursor: pointer;
+    }
+
+    .form-group select:focus {
+        outline: none;
+        border-color: #fa709a;
+        box-shadow: 0 0 0 3px rgba(250, 112, 154, 0.1);
+    }
+
+    .icon-label {
+        margin-right: 6px;
+    }
+
+    .info-text {
+        font-size: 0.85rem;
+        color: #95a5a6;
+        margin-top: 5px;
+        font-style: italic;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(250, 112, 154, 0.3);
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(250, 112, 154, 0.4);
+    }
+
+    .btn-submit:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 30px 25px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>⭐ Producto Destacado</h1>
+        <p>Seleccione un producto para destacar</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="producto">
+                <span class="icon-label">🎨</span>Producto *
+            </label>
+            <select id="producto" name="producto" required>
+                <option value="">Seleccione un producto...</option>
+                {% for producto in productos %}
+                <option value="{{ producto.id }}">{{ producto.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="feria">
+                <span class="icon-label">🎪</span>Feria
+            </label>
+            <select id="feria" name="feria">
+                <option value="">-- Ninguna --</option>
+                {% for feria in ferias %}
+                <option value="{{ feria.id }}">{{ feria.nombre }}</option>
+                {% endfor %}
+            </select>
+            <p class="info-text">Opcional: Asocie el producto a una feria</p>
+        </div>
+
+        <div class="form-group">
+            <label for="evento">
+                <span class="icon-label">🎭</span>Evento
+            </label>
+            <select id="evento" name="evento">
+                <option value="">-- Ninguno --</option>
+                {% for evento in eventos %}
+                <option value="{{ evento.id }}">{{ evento.nombre }}</option>
+                {% endfor %}
+            </select>
+            <p class="info-text">Opcional: Asocie el producto a un evento</p>
+        </div>
+
+        <button type="submit" class="btn-submit">✨ Destacar Producto</button>
+    </form>
+</div>
+</body>
+</html>

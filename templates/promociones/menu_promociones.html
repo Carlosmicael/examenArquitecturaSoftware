@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .promociones-wrapper {
+        min-height: 80vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        padding: 50px 20px;
+    }
+
+    .promociones-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .promociones-hero {
+        text-align: center;
+        margin-bottom: 60px;
+        animation: fadeInDown 0.8s ease;
+    }
+
+    .promociones-hero h1 {
+        color: white;
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .promociones-hero p {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 1.3rem;
+        font-weight: 300;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 35px;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .promo-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .promo-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .promo-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .promo-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .promo-card.feria {
+        border-top: 6px solid #f093fb;
+    }
+
+    .promo-card.evento {
+        border-top: 6px solid #667eea;
+    }
+
+    .promo-card.destacado {
+        border-top: 6px solid #fee140;
+    }
+
+    .card-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: block;
+        animation: bounce 2s infinite;
+    }
+
+    .promo-card.feria .card-icon {
+        animation-delay: 0s;
+    }
+
+    .promo-card.evento .card-icon {
+        animation-delay: 0.2s;
+    }
+
+    .promo-card.destacado .card-icon {
+        animation-delay: 0.4s;
+    }
+
+    .card-title {
+        color: #2c3e50;
+        font-size: 1.6rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .card-description {
+        color: #7f8c8d;
+        font-size: 1rem;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .card-btn {
+        display: inline-block;
+        padding: 14px 32px;
+        text-decoration: none;
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-btn.btn-feria {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+    }
+
+    .card-btn.btn-evento {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .card-btn.btn-destacado {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        box-shadow: 0 4px 15px rgba(250, 112, 154, 0.4);
+    }
+
+    .card-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .promociones-hero h1 {
+            font-size: 2.2rem;
+        }
+
+        .promociones-hero p {
+            font-size: 1.1rem;
+        }
+
+        .cards-grid {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+    }
+</style>
+
+<div class="promociones-wrapper">
+    <div class="promociones-container">
+        <div class="promociones-hero">
+            <h1>🎉 Centro de Promociones</h1>
+            <p>Gestiona ferias, eventos y productos destacados</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="promo-card feria">
+                <span class="card-icon">🎪</span>
+                <h2 class="card-title">Ferias Artesanales</h2>
+                <p class="card-description">
+                    Organiza y registra ferias donde los artesanos pueden exhibir y vender sus productos únicos
+                </p>
+                <a href="{% url 'registrar_feria' %}" class="card-btn btn-feria">
+                    Registrar Feria →
+                </a>
+            </div>
+
+            <div class="promo-card evento">
+                <span class="card-icon">🎭</span>
+                <h2 class="card-title">Eventos Culturales</h2>
+                <p class="card-description">
+                    Crea eventos culturales que celebren la tradición y el arte de nuestra comunidad artesanal
+                </p>
+                <a href="{% url 'registrar_evento' %}" class="card-btn btn-evento">
+                    Registrar Evento →
+                </a>
+            </div>
+
+            <div class="promo-card destacado">
+                <span class="card-icon">⭐</span>
+                <h2 class="card-title">Productos Destacados</h2>
+                <p class="card-description">
+                    Promociona productos especiales y asocia con ferias o eventos para mayor visibilidad
+                </p>
+                <a href="{% url 'registrar_producto_destacado' %}" class="card-btn btn-destacado">
+                    Destacar Producto →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
